@@ -7,7 +7,7 @@
 #define WIRE Wire
 #endif
 
-PCA9685::PCA9685(uint8_t addr) : i2c_addr(addr) {}
+PCA9685::PCA9685(uint8_t addr, uint16_t default_timelag) : i2c_addr(addr), default_timelag(default_timelag) {}
 
 void PCA9685::begin(void) {
   WIRE.begin();
@@ -29,11 +29,13 @@ void PCA9685::setPWMFreq(float freq) {
   write8(PCA9685_PRESCALE, prescale);      // set the prescaler
   write8(PCA9685_MODE1, oldreg);
   delay(5);
-  write8(PCA9685_MODE1, oldreg | 0xa1); //  This sets the MODE1 register to turn on auto increment.
+  write8(PCA9685_MODE1,
+         oldreg |
+             0xa1); //  This sets the MODE1 register to turn on auto increment.
 }
 
 void PCA9685::setPWM8bit(uint8_t channel, uint8_t duty) {
-  this->setPWM(channel, duty, this->default_timelag * channel);
+  this->setPWM8bit(channel, duty, this->default_timelag * channel);
 }
 
 void PCA9685::setPWM8bit(uint8_t channel, uint8_t duty, uint16_t timelag) {
@@ -48,6 +50,24 @@ void PCA9685::setPWM12bit(uint8_t channel, uint16_t duty) {
 void PCA9685::setPWM12bit(uint8_t channel, uint16_t duty, uint16_t timelag) {
   this->buffer[channel * 2] = timelag;
   this->buffer[channel * 2 + 1] = (timelag + duty) & 0x0FFF; // 4096に対する剰余
+}
+
+void PCA9685::setServoAngleDeg(uint8_t channel, int degAngle) {
+  this->setServoAngleDeg(channel, degAngle, this->default_timelag * channel);
+}
+
+void PCA9685::setServoAngleDeg(uint8_t channel, int degAngle, uint16_t timelag) {
+  uint16_t pulse = map(constrain(degAngle, SERVO_MIN_ANGLE, SERVO_MAX_ANGLE),
+                       SERVO_MIN_ANGLE, SERVO_MAX_ANGLE, SERVO_MIN_PULSE, SERVO_MAX_PULSE);
+  this->setPWM12bit(channel, pulse, timelag);
+}
+
+void PCA9685::setServoAngleRad(uint8_t channel, float radAngle) {
+  this->setServoAngleRad(channel, radAngle, this->default_timelag * channel);
+}
+
+void PCA9685::setServoAngleRad(uint8_t channel, float radAngle, uint16_t timelag) {
+  this->setServoAngleDeg(channel, degrees(radAngle), timelag);
 }
 
 void PCA9685::sendPWMEach(uint8_t channel) {
@@ -65,7 +85,7 @@ void PCA9685::sendPWMBuffer() {
   WIRE.beginTransmission(i2c_addr);
   for (uint8_t channel = 0; channel < 16; channel++) {
     SEND_DATA_SIZE += 4;
-    if(SEND_DATA_SIZE >= I2C_BUFFER_SIZE){
+    if (SEND_DATA_SIZE >= I2C_BUFFER_SIZE) {
       WIRE.endTransmission();
       SEND_DATA_SIZE = 1;
       WIRE.beginTransmission(i2c_addr);

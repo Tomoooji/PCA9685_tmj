@@ -32,6 +32,12 @@ constexpr uint16_t ALLLED_ON_H = 0xFB;
 constexpr uint16_t ALLLED_OFF_L = 0xFC;
 constexpr uint16_t ALLLED_OFF_H = 0xFD;
 
+constexpr uint8_t SERVO_DEFAULT_PWM_FREQ = 50; // サーボのPWM周波数 (Hz)
+constexpr uint8_t SERVO_MIN_ANGLE = 0;         // サーボの最小角度
+constexpr uint8_t SERVO_MAX_ANGLE = 180;       // サーボの最大角度
+constexpr uint16_t SERVO_MIN_PULSE = 102;      // サーボの最小パルス幅(12bit * 0.5ms / 20ms = 102)
+constexpr uint16_t SERVO_MAX_PULSE = 512;      // サーボの最大パルス幅(12bit * 2.5ms / 20ms = 512)
+
 class PCA9685 {
 private:
   uint8_t i2c_addr;
@@ -40,9 +46,10 @@ private:
 
 protected:
   uint16_t buffer[32];
+  const uint16_t default_timelag;
 
 public:
-  PCA9685(uint8_t addr = 0x40);
+  PCA9685(uint8_t addr = 0x40, uint16_t default_timelag = 0);
   void begin(void);
   void reset(void);
   void setPWMFreq(float freq);
@@ -50,6 +57,10 @@ public:
   void setPWM8bit(uint8_t channel, uint8_t duty, uint16_t timelag);
   void setPWM12bit(uint8_t channel, uint16_t duty);
   void setPWM12bit(uint8_t channel, uint16_t duty, uint16_t timelag);
+  void setServoAngleDeg(uint8_t channel, int degrees);
+  void setServoAngleDeg(uint8_t channel, int degrees, uint16_t timelag);
+  void setServoAngleRad(uint8_t channel, float radians);
+  void setServoAngleRad(uint8_t channel, float radians, uint16_t timelag);
   void sendPWMEach(uint8_t channel);
   void sendPWMBuffer();
 };
