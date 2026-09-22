@@ -1,3 +1,7 @@
+/* Sweep16.ino
+  Sweep all 16 channels of PCA9685 with servo angles.
+*/
+
 #include <PCA9685_tmj.h>
 
 PCA9685 pca9685(0x40);

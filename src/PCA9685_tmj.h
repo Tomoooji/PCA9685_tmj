@@ -55,12 +55,16 @@ public:
   void setPWMFreq(float freq);
   void setPWM8bit(uint8_t channel, uint8_t duty);
   void setPWM8bit(uint8_t channel, uint8_t duty, uint16_t timelag);
+  void setPWM8bitAll(uint8_t duty, uint8_t bitmask = 0xFF);
   void setPWM12bit(uint8_t channel, uint16_t duty);
   void setPWM12bit(uint8_t channel, uint16_t duty, uint16_t timelag);
+  void setPWM12bitAll(uint16_t duty, uint8_t bitmask = 0xFF);
   void setServoAngleDeg(uint8_t channel, int degrees);
   void setServoAngleDeg(uint8_t channel, int degrees, uint16_t timelag);
+  void setServoAngleDegAll(int degrees, uint8_t bitmask = 0xFF);
   void setServoAngleRad(uint8_t channel, float radians);
   void setServoAngleRad(uint8_t channel, float radians, uint16_t timelag);
+  void setServoAngleRadAll(float radians, uint8_t bitmask = 0xFF);
   void sendPWMEach(uint8_t channel);
   void sendPWMBuffer();
 };
