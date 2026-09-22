@@ -40,10 +40,10 @@ public:
     this->duty = duty;
   }
   
-  void write(int16_t value) {
+  void write(int16_t value, bool anode_common = false) {
     int v = constrain(value, 0, pow(10, NUM_7SEG) - 1);
     for (uint8_t i = 0; i < NUM_7SEG; i++) {
-      this->pwm.setPWM8bitAll(this->duty, this->num_bits[v<0 ? 10 : v % 10] | (1 << this->digit_channel[i]));
+      this->pwm.setPWM8bitAll(this->duty, (this->num_bits[v<0 ? 10 : v % 10] | (1 << this->digit_channel[i]) ^ (anode_common ? 0xFFFF : 0x0000)));
       this->pwm.sendPWMBuffer();
       v /= 10;
       delay(1);
