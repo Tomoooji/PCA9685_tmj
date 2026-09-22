@@ -1,0 +1,17 @@
+{
+    "name": "PCA9685_tmj",
+    "version": "1.0.0",
+    "description": "PCA9685 library with buffer array and timelag configuration",
+    "frameworks": "arduino",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/Tomoooji/PCA9685_tmj.git"
+    },
+    "dependencies": {
+        "MotorDriver" : "https://github.com/Tomoooji/MotorDriver.git"
+    },
+    "author": {
+        "name": "Tomoji Kanae",
+        "url": "github.com/tomoooji"
+    }
+}
