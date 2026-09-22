@@ -43,6 +43,14 @@ void PCA9685::setPWM8bit(uint8_t channel, uint8_t duty, uint16_t timelag) {
   this->setPWM12bit(channel, (uint16_t)(duty << 4) | (duty >> 4), timelag);
 }
 
+void PCA9685::setPWM8bitAll(uint8_t duty, uint8_t bitmask) {
+  for (uint8_t channel = 0; channel < 16; channel++) {
+    if (bitmask & (1 << channel)) {
+      this->setPWM8bit(channel, duty);
+    }
+  }
+}
+
 void PCA9685::setPWM12bit(uint8_t channel, uint16_t duty) {
   this->setPWM12bit(channel, duty, this->default_timelag * channel);
 }
@@ -50,6 +58,14 @@ void PCA9685::setPWM12bit(uint8_t channel, uint16_t duty) {
 void PCA9685::setPWM12bit(uint8_t channel, uint16_t duty, uint16_t timelag) {
   this->buffer[channel * 2] = timelag;
   this->buffer[channel * 2 + 1] = (timelag + duty) & 0x0FFF; // 4096に対する剰余
+}
+
+void PCA9685::setPWM12bitAll(uint16_t duty, uint8_t bitmask) {
+  for (uint8_t channel = 0; channel < 16; channel++) {
+    if (bitmask & (1 << channel)) {
+      this->setPWM12bit(channel, duty);
+    }
+  }
 }
 
 void PCA9685::setServoAngleDeg(uint8_t channel, int degAngle) {
@@ -62,12 +78,28 @@ void PCA9685::setServoAngleDeg(uint8_t channel, int degAngle, uint16_t timelag) 
   this->setPWM12bit(channel, pulse, timelag);
 }
 
+void PCA9685::setServoAngleDegAll(int degAngle, uint8_t bitmask) {
+  for (uint8_t channel = 0; channel < 16; channel++) {
+    if (bitmask & (1 << channel)) {
+      this->setServoAngleDeg(channel, degAngle);
+    }
+  }
+}
+
 void PCA9685::setServoAngleRad(uint8_t channel, float radAngle) {
   this->setServoAngleRad(channel, radAngle, this->default_timelag * channel);
 }
 
 void PCA9685::setServoAngleRad(uint8_t channel, float radAngle, uint16_t timelag) {
   this->setServoAngleDeg(channel, degrees(radAngle), timelag);
+}
+
+void PCA9685::setServoAngleRadAll(float radAngle, uint8_t bitmask) {
+  for (uint8_t channel = 0; channel < 16; channel++) {
+    if (bitmask & (1 << channel)) {
+      this->setServoAngleRad(channel, radAngle);
+    }
+  }
 }
 
 void PCA9685::sendPWMEach(uint8_t channel) {

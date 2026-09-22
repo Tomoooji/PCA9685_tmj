@@ -1,3 +1,6 @@
+/* Fade16.ino
+  Fade all 16 channels of PCA9685 with 8-bit PWM.
+*/
 #include <PCA9685_tmj.h>
 
 PCA9685 pca9685;
