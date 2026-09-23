@@ -11,7 +11,7 @@ private:
 
 public:
   // しょうがないのでchannelsのつもりでpinsを使う
-  PCAMotor8bit(PCA9685 &pwm, const uint8_t channels[2]) : _pwm(pwm), AnalogMotor_Base<255, 2>(channels) {}
+  PCAMotor8bit(PCA9685 &pwm, const uint8_t (&channels)[2]) : _pwm(pwm), AnalogMotor_Base<255, 2>(channels) {}
   using AnalogMotor_Base::write;
   void begin() override {}
   int write() override {
@@ -27,7 +27,7 @@ private:
 
 public:
   // しょうがないのでchannelsのつもりでpinsを使う
-  PCAMotor12bit(PCA9685 &pwm, const uint8_t channels[2]) : _pwm(pwm), AnalogMotor_Base<4095, 2>(channels) {}
+  PCAMotor12bit(PCA9685 &pwm, const uint8_t (&channels)[2]) : _pwm(pwm), AnalogMotor_Base<4095, 2>(channels) {}
   using AnalogMotor_Base::write;
   void begin() override {}
   int write() override {
