@@ -9,8 +9,9 @@
 
 PCA9685::PCA9685(uint8_t addr, uint16_t default_timelag) : i2c_addr(addr), default_timelag(default_timelag) {}
 
-void PCA9685::begin(void) {
+void PCA9685::begin(uint32_t clockfreq) {
   WIRE.begin();
+  if (clockfreq) WIRE.setClock(clockfreq);
   reset();
 }
 

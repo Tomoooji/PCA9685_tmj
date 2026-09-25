@@ -50,7 +50,7 @@ protected:
 
 public:
   PCA9685(uint8_t addr = 0x40, uint16_t default_timelag = 0);
-  void begin(void);
+  void begin(uint32_t clockfreq = 0);
   void reset(void);
   void setPWMFreq(float freq);
   void setPWM8bit(uint8_t channel, uint8_t duty);
