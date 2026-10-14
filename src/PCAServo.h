@@ -15,9 +15,11 @@ public:
       : pca(pca), channel(channel), angle(0), min_angle(min_angle),
         max_angle(max_angle) {}
   void begin() {}
+  void write() { pca.setServoAngleDeg(channel, this->angle); }
   void write(int16_t angle) {
-    this->angle = constrain(angle, min_angle, max_angle);
-    pca.setServoAngleDeg(channel, this->angle);
+    this->setAngle();
+    this->write();
   }
   int16_t read() const { return this->angle; }
+  int16_t setAngle(int16_t angle) { return this->angle = constrain(angle, min_angle, max_angle); }
 };
