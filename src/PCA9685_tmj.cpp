@@ -30,9 +30,7 @@ void PCA9685::setPWMFreq(float freq) {
   write8(PCA9685_PRESCALE, prescale);      // set the prescaler
   write8(PCA9685_MODE1, oldreg);
   delay(5);
-  write8(PCA9685_MODE1,
-         oldreg |
-             0xa1); //  This sets the MODE1 register to turn on auto increment.
+  write8(PCA9685_MODE1, oldreg | 0xa1); //  This sets the MODE1 register to turn on auto increment.
 }
 
 void PCA9685::setPWM8bit(uint8_t channel, uint8_t duty) {

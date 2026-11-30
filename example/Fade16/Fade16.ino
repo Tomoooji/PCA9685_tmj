@@ -6,6 +6,7 @@
 PCA9685 pca9685;
 
 void setup() {
+  Serial.begin(9600);
   pca9685.begin();
   pca9685.setPWMFreq(1000);
 }
@@ -18,6 +19,7 @@ void loop() {
   }
   pca9685.sendPWMBuffer();
   delay(10);
+  Serial.println(duty);
 }
 
 int makeDutySweep() {
