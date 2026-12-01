@@ -116,3 +116,6 @@ example/
   SerialDisplay/
   Sweep16/
 ```
+---
+最終更新日: 2026-12-01  
+更新者: GitHub Copilot
